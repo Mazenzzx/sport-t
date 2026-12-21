@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الإصابات الرياضية – دليل تفاعلي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>الإصابات الرياضية</h1>
+  <p>دليل تفاعلي للتشريح والإسعافات الأولية</p>
+  <nav id="nav" role="tablist" aria-label="أقسام التطبيق">
+    <button role="tab" data-tab="toc" aria-selected="true">الفهرس</button>
+    <button role="tab" data-tab="anat" aria-selected="false">التشريح التفاعلي</button>
+    <button role="tab" data-tab="search" aria-selected="false">البحث والفلترة</button>
+    <button role="tab" data-tab="rehab" aria-selected="false">التمارين التأهيلية</button>
+  </nav>
+</header>
+
+<div class="disc" role="note">
+  <b>تنبيه طبي:</b> هذا المحتوى تعليمي فقط ولا يغني عن استشارة الطبيب أو المختص. عند الشك في خطورة الإصابة اطلب الرعاية الطبية أو الإسعاف فورًا.
+</div>
+
+<main>
+  <!-- الفهرس: قائمة جانبية بالفصول الستة -->
+  <section id="tab-toc" role="tabpanel">
+    <div class="toc">
+      <aside class="card"><ul id="tocList"></ul></aside>
+      <article class="card" id="chap"></article>
+    </div>
+  </section>
+
+  <!-- التشريح التفاعلي -->
+  <section id="tab-anat" role="tabpanel" hidden>
+    <div class="anat">
+      <div>
+        <div class="ctrl">
+          <div class="seg" id="viewSeg" aria-label="اتجاه العرض">
+            <button data-view="f" aria-pressed="true">أمامي</button>
+            <button data-view="b" aria-pressed="false">خلفي</button>
+          </div>
+          <div class="seg" id="layerSeg" aria-label="الطبقات">
+            <button data-layer="bones" aria-pressed="true">العظام</button>
+            <button data-layer="muscles" aria-pressed="false">العضلات</button>
+            <button data-layer="joints" aria-pressed="false">المفاصل</button>
+            <button data-layer="tendons" aria-pressed="false">الأوتار</button>
+          </div>
+          <button class="tg" id="calBtn" aria-pressed="false">وضع معايرة النقاط</button>
+        </div>
+
+        <!-- إطار ثابت النسبة 9:16 والصورة object-fit: contain -->
+        <div class="stage">
+          <div class="fr" id="fr">
+            <img id="im" alt="">
+            <div class="ld" id="ld"><i></i>جارٍ تحميل الصورة…</div>
+            <div class="fbk" id="fbk" hidden>
+              <b>تعذّر عرض الصورة التشريحية</b>
+              <span id="fbkPath"></span>
+              <span>تأكد من وجود الملف في مجلد anatomy. يمكنك متابعة استخدام النقاط وبطاقات التفاصيل.</span>
+              <button class="tg" id="retry">إعادة المحاولة</button>
+            </div>
+            <div class="hsl" id="hsl"></div>
+          </div>
+        </div>
+        <p class="hint">اضغط على أي نقطة مضيئة لعرض بطاقة التفاصيل.</p>
+
+        <div class="calp" id="calp" hidden>
+          <b>وضع معايرة النقاط:</b> اسحب أي نقطة (أو ركّز عليها واستخدم الأسهم) لضبط موضعها على الصورة الحالية. النقاط المتماثلة تتحرك معًا. الإحداثيات أدناه تشمل الصور الثماني.
+          <textarea id="calOut" readonly aria-label="إحداثيات النقاط بصيغة JSON"></textarea>
+          <button class="tg" id="calCopy">نسخ الإحداثيات</button>
+          <button class="tg" id="calReset">إعادة الضبط</button>
+        </div>
+      </div>
+      <article class="card" id="card"></article>
+    </div>
+  </section>
+
+  <!-- البحث والفلترة -->
+  <section id="tab-search" role="tabpanel" hidden>
+    <div class="bar">
+      <input id="q" type="search" placeholder="ابحث عن إصابة أو منطقة أو رياضة…" aria-label="بحث">
+      <select id="sport" aria-label="الرياضة"></select>
+    </div>
+    <div class="chips" id="typeChips"></div>
+    <p class="hint" id="count"></p>
+    <div class="res" id="res"></div>
+  </section>
+
+  <!-- التمارين التأهيلية -->
+  <section id="tab-rehab" role="tabpanel" hidden>
+    <div class="rdisc" role="note">
+      <b>تنبيه طبي مهم:</b> التمارين التأهيلية الواردة هنا <b>تعليمية فقط</b> ولا تصف علاجًا شخصيًا. تختلف شدة الإصابة ومدة الشفاء من شخص لآخر، لذا <b>يجب الحصول على موافقة الطبيب أو أخصائي العلاج الطبيعي</b> قبل البدء بأي مرحلة، وقبل الانتقال من مرحلة إلى أخرى، وقبل العودة إلى الملعب. أوقف أي تمرين فورًا عند الألم الحاد أو التورم المتزايد أو الخدر أو الشعور بعدم الثبات، واطلب الرعاية الطبية.
+    </div>
+    <div class="bar">
+      <input id="rq" type="search" placeholder="ابحث عن إصابة لعرض تمارينها…" aria-label="بحث في الإصابات">
+      <select id="rsel" aria-label="اختر الإصابة"></select>
+    </div>
+    <div class="chips" id="rpills" aria-label="الإصابات"></div>
+    <p class="hint" id="rcount"></p>
+    <div class="chips" id="rphase" aria-label="تصفية حسب المرحلة"></div>
+    <div id="rprog" class="card rprog" hidden>
+      <div id="rprogTxt"></div>
+      <div class="prog" id="rprogWrap" role="progressbar" aria-label="تقدم التمارين" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="rprogBar" style="width:0%"></i></div>
+    </div>
+    <article class="card" id="rplan"></article>
+  </section>
+</main>
+
+<footer>المحتوى تعليمي وليس بديلًا عن الطبيب.</footer>
+
+<!-- نافذة تفاصيل الإصابة -->
+<dialog id="dlg" aria-label="تفاصيل الإصابة">
+  <button class="x" id="dlgClose" aria-label="إغلاق">✕</button>
+  <div id="dlgBody"></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
